@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_PASSWORD: tomato, POSTGRES_DB: tomato}
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  api: &app
+    build: .
+    environment: &env
+      DATABASE_URL: postgresql://postgres:tomato@db:5432/tomato
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: change-me-to-a-long-random-string-0123456789
+      WEBHOOK_SECRET: whsec_aiopen_r2_test
+      EVAL_ENABLED: "true"
+    ports: ["8000:8000"]
+    depends_on: [db, redis]
+  worker:
+    <<: *app
+    ports: []
+    environment: {<<: *env, ROLE: worker}

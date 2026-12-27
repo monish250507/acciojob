@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+gunicorn
+asyncpg
+redis[hiredis]
+arq
+orjson
+pydantic-settings
+pyjwt
+sse-starlette
+anthropic
+httpx
+pytest
+pytest-asyncio
+fakeredis
+lupa
